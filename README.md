@@ -99,3 +99,8 @@ Logs are written to `%TEMP%\nova.log` and `%TEMP%\nova-dev.log`.
 - **Ollama** answers on `localhost`, with a JSON schema that makes it reply in
   a fixed structure, so your code never leaves your PC.
 - **wttr.in** supplies the weather, with no API key needed.
+
+## License
+
+[MIT](LICENSE): free to use, change and share, as long as the copyright notice
+stays with it.
