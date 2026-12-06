@@ -42,8 +42,77 @@ suggestions are ready instantly, as long as the projects haven't changed since.
   neural voice: `pip install edge-tts`. Without it, NOVA uses the built-in
   Windows voice.
 - For NOVA Dev: [git](https://git-scm.com), [Ollama](https://ollama.com) with a
-  model pulled (the default is `qwen3.5:9b-q4_K_M`), and optionally the
-  Antigravity IDE
+  model pulled (the default is `qwen3.5:9b-q4_K_M`, see
+  [Local AI](#local-ai-ollama--qwen) below), and optionally the Antigravity IDE
+
+## Local AI (Ollama + Qwen)
+
+NOVA Dev's next-step suggestions and its replies to you come from a language
+model running **on your own PC** through [Ollama](https://ollama.com). The model
+isn't part of this repo, so you need to set it up yourself.
+
+**Setup**
+
+1. Install Ollama from [ollama.com/download](https://ollama.com/download). It
+   runs in the background and listens on `http://localhost:11434`.
+2. Download the default model (about 6.6 GB):
+
+   ```powershell
+   ollama pull qwen3.5:9b-q4_K_M
+   ```
+
+3. Check that it answers:
+
+   ```powershell
+   ollama run qwen3.5:9b-q4_K_M "Say hello in five words"
+   ```
+
+**Using a different model**
+
+You can use any model from the [Ollama library](https://ollama.com/library).
+Pull it, then set its name in `settings.ps1`:
+
+```powershell
+$OllamaModel = "your-model:tag"
+```
+
+A smaller model is faster and uses less memory, though its suggestions may be
+less sharp. NOVA Dev asks the model to reply in a fixed JSON structure, which
+Ollama enforces for any model, so the rest of NOVA Dev needs no changes.
+
+**Hardware and speed**
+
+- **Memory:** the default model needs roughly 7 to 8 GB of free RAM while it
+  runs. 16 GB of RAM in total is comfortable.
+- **Without a supported GPU**, Ollama runs on the processor. Expect about 40
+  seconds to 2 minutes per analysis, plus about a minute extra the first time,
+  while the model loads into memory.
+- **With a supported GPU** (NVIDIA, recent AMD, or Apple Silicon), an analysis
+  takes a few seconds.
+
+NOVA Dev hides the wait in two ways:
+
+- **Pre-thinking:** when you close Antigravity, it works out its suggestions in
+  the background and caches them, so the next briefing is instant if nothing
+  has changed.
+- **Talking first:** if it has to think live, it reads out the git facts while
+  the AI works, then speaks the suggestions when they're ready.
+
+To keep replies quick, the model stays loaded for 15 minutes after each
+request (`keep_alive`).
+
+**Privacy**
+
+Requests go only to `localhost`. Your code, diffs and commit messages never
+leave your machine. The only parts of NOVA that use the internet are the voice
+(Microsoft's edge-tts service, which receives the text being spoken) and the
+weather lookup.
+
+**Without Ollama**
+
+NOVA Dev still works. You get the project rundown, the housekeeping nudges and
+the buttons, and the AI panel shows "AI OFFLINE" instead of suggestions. The
+sign-in briefing (`nova.ps1`) doesn't use the AI at all.
 
 ## Install
 
