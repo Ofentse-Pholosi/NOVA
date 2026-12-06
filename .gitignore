@@ -1,0 +1,7 @@
+# personal settings stay local
+settings.ps1
+
+# runtime files
+*.log
+dev-cache.json
+dev-lastrun.txt
